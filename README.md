@@ -2,7 +2,7 @@
 
 A port of the Rug Lens Android app (Solana token risk check) to PICO OS 6 as a spatial panel app, built for the PICO Space Program with Claude Code and `@picoxr/pico-cli`. Kotlin, PICO Spatial SDK 6.3.4. Runs in the PICO OS 6 Emulator; no headset needed.
 
-**Status:** started from the pico-cli `planar` template. Not functional yet beyond the template window. Original app: https://github.com/fogvale/rug-lens.
+**Status:** started from the pico-cli `planar` template. The pasted-link parser is ported from Rug Lens with unit tests (`./gradlew testDebugUnitTest`, also run in CI). The window still shows the template. Original app: https://github.com/fogvale/rug-lens.
 
 ## Build
 
