@@ -1,0 +1,6 @@
+#!/bin/sh
+# Unit tests before every push; the APK build runs in CI only by hand or on a release tag (owner, 15 December 2026).
+# Enable once per clone: git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+[ -n "$JAVA_HOME" ] || [ ! -d "$HOME/.pico/primer-cli/jdk" ] || JAVA_HOME=$(ls -d "$HOME"/.pico/primer-cli/jdk/jdk-* | head -1) && export JAVA_HOME
+./gradlew -q testDebugUnitTest || { echo "pre-push: unit tests failed"; exit 1; }

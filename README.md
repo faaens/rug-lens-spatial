@@ -7,7 +7,7 @@ Original app: https://github.com/fogvale/rug-lens.
 **What works now**
 
 - A check window: paste a Solana token link or address and press **Check**. The app finds the address and says whether it is a token mint, a liquidity pool or an address whose type is resolved on check, with the Solscan explorer link.
-- Supported inputs: bare addresses, `solana:` pay links, and pump.fun, GeckoTerminal, DEX Screener, Birdeye, Jupiter and Solscan links. Referral and query parameters are ignored. The parser is ported from Rug Lens with unit tests (`./gradlew testDebugUnitTest`, also run in CI).
+- Supported inputs: bare addresses, `solana:` pay links, and pump.fun, GeckoTerminal, DEX Screener, Birdeye, Jupiter and Solscan links. Referral and query parameters are ignored. The parser is ported from Rug Lens with unit tests (`./gradlew testDebugUnitTest`, also run before every push).
 - Sample buttons fill in example inputs so the check can be tried in the emulator without typing.
 
 **Planned:** the on-chain risk checks from Rug Lens (mint and freeze authority, holder concentration, liquidity) shown as spatial panels.
@@ -21,7 +21,7 @@ pico-cli setup --agent-tool claude-code --region row --yes
 ./gradlew assembleDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/`. CI builds it on every push (see Actions artifacts).
+The APK is written to `app/build/outputs/apk/debug/`. CI builds it by hand or on a release tag (see Actions artifacts). Unit tests run locally before every push through `.githooks/pre-push`; enable it once with `git config core.hooksPath .githooks`.
 
 ## Run in the emulator
 
