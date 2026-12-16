@@ -1,4 +1,6 @@
 #!/bin/sh
+# Default-branch pushes carry reviewed task commits, not agent churn (owner, 16 December 2026): see fin/scripts/git_ship.py.
+g=$(git config --global --get portfolio.shipScript); if [ -n "$g" ]; then printf %s "$(cat)" | python "$g" hook "$1" || exit 1; fi
 # Unit tests before every push; the APK build runs in CI only by hand or on a release tag (owner, 15 December 2026).
 # Enable once per clone: git config core.hooksPath .githooks
 cd "$(git rev-parse --show-toplevel)" || exit 1
