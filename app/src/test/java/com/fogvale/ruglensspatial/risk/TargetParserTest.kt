@@ -18,6 +18,15 @@ class TargetParserTest {
     }
 
     @Test
+    fun readsNewerJupiterAndBirdeyeLinkShapes() {
+        val sol = "So11111111111111111111111111111111111111112"
+        assertEquals(Target(mint, TargetKind.MINT), TargetParser.parse("https://jup.ag/swap?sell=$sol&buy=$mint"))
+        assertEquals(Target(mint, TargetKind.MINT), TargetParser.parse("https://jup.ag/tokens/$mint"))
+        assertEquals(Target(mint, TargetKind.MINT), TargetParser.parse("https://birdeye.so/solana/token/$mint"))
+        assertEquals(Target(mint, TargetKind.MINT), TargetParser.parse("https://birdeye.so/token/$mint?chain=solana"))
+    }
+
+    @Test
     fun recognisesPoolLinks() {
         assertEquals(Target(other, TargetKind.POOL), TargetParser.parse("https://dexscreener.com/solana/$other"))
         assertEquals(Target(other, TargetKind.POOL), TargetParser.parse("https://www.geckoterminal.com/solana/pools/$other"))

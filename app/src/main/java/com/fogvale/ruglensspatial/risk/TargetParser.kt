@@ -19,9 +19,12 @@ object TargetParser {
         Regex("geckoterminal\\.com/solana/tokens/($B58)") to TargetKind.MINT,
         Regex("geckoterminal\\.com/solana/pools/($B58)") to TargetKind.POOL,
         Regex("dexscreener\\.com/solana/($B58)") to TargetKind.POOL,
-        Regex("birdeye\\.so/token/($B58)") to TargetKind.MINT,
+        Regex("birdeye\\.so/(?:solana/)?token/($B58)") to TargetKind.MINT,
         Regex("solscan\\.io/token/($B58)") to TargetKind.MINT,
         Regex("jup\\.ag/(?:swap/)?[A-Za-z0-9]+-($B58)") to TargetKind.MINT,
+        Regex("jup\\.ag/tokens/($B58)") to TargetKind.MINT,
+        // Swap links that name the tokens in the query: the token being bought is the one to check.
+        Regex("jup\\.ag/[^#]*[?&]buy=($B58)") to TargetKind.MINT,
         Regex("[?&]spl-token=($B58)") to TargetKind.MINT,
     )
     private val address = Regex(B58)
